@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة فواز التعليمية</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f5f7fa, #e4ebf5);
+      color: #1f2937;
+    }
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 60px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.05);
+      z-index: 10;
+    }
+    .logo { font-size: 22px; font-weight: 700; }
+    .register-btn {
+      background: #2563eb;
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: .3s;
+    }
+    .register-btn:hover { background: #1d4ed8; }
+
+    /* Hero */
+    .hero { padding: 160px 20px 100px; text-align: center; }
+    .hero h1 { font-size: 46px; margin-bottom: 15px; }
+    .hero p { font-size: 18px; color: #475569; }
+
+    /* Courses */
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+      padding: 60px;
+    }
+    .course-card {
+      background: rgba(255,255,255,0.8);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.08);
+      transition: .4s;
+      text-align: center;
+    }
+    .course-card:hover { transform: translateY(-10px); }
+    .course-card h3 { font-size: 22px; margin-bottom: 10px; }
+    .course-card span { display: block; margin: 15px 0; font-size: 20px; font-weight: bold; }
+    .course-card button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Form */
+    .form-container {
+      padding: 80px 20px;
+      background: #fff;
+      text-align: center;
+    }
+    form { max-width: 420px; margin: auto; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    form button {
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: none;
+      background: #16a34a;
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer { padding: 30px; text-align: center; color: #64748b; margin-top: 50px; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">منصة فواز التعليمية</div>
+  <a href="#subscribe" class="register-btn">اشترك الآن</a>
+</header>
+
+<section class="hero">
+  <h1>ابدأ رحلتك التعليمية بثقة</h1>
+  <p>دروس منظمة، متابعة مستمرة، وصفوف مباشرة على Google classroom</p>
+</section>
+
+<section class="courses">
+  <div class="course-card">
+    <h3>رياضيات – متوسط</h3>
+    <p>24 درس • متابعة كاملة</p>
+    <span>150 ريال</span>
+    <button onclick="selectCourse('رياضيات – متوسط','https://classroom.google.com/c/ODQxOTEwOTY1Mzk1?cjc=d3yylzcr')">اشترك</button>
+  </div>
+
+  <div class="course-card">
+    <h3>رياضيات – متقدم</h3>
+    <p>18 درس • مستوى احترافي</p>
+    <span>200 ريال</span>
+    <button onclick="selectCourse('رياضيات – متقدم','https://classroom.google.com/c/ODQxOTE0ODc3MjUx?cjc=gsmimlxw')">اشترك</button>
+  </div>
+</section>
+
+<section class="form-container" id="subscribe">
+  <h2>بيانات الاشتراك</h2>
+  <form onsubmit="goToClassroom(event)">
+    <input type="text" id="name" placeholder="الاسم الكامل" required>
+    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+    <input type="text" id="whatsapp" placeholder="رقم الواتساب" required>
+
+    <input type="text" id="course" placeholder="الكورس المختار" readonly>
+    <input type="hidden" id="courseLink">
+
+    <button type="submit">الدخول إلى الصف</button>
+  </form>
+</section>
+
+<footer>
+  © منصة فواز التعليمية
+</footer>
+
+<script>
+function selectCourse(name, link) {
+  document.getElementById("course").value = name;
+  document.getElementById("courseLink").value = link;
+  document.getElementById("subscribe").scrollIntoView({behavior:"smooth"});
+}
+
+function goToClassroom(e){
+  e.preventDefault();
+  const link = document.getElementById("courseLink").value;
+  if(link) window.location.href = link;
+  else alert("من فضلك اختر كورس للانتقال إلى الصف");
+}
+</script>
+
+</body>
+</html>
